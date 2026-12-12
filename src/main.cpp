@@ -39,7 +39,7 @@ public:Trace trace;std::vector<size_t> rows;double start=0,span=100;
  for(int j=0;j<(h-24)/32+1;++j){size_t row=size_t(verticalScrollBar()->value()+j);if(row>=rows.size())break;auto& s=trace.signals[rows[row]];auto& v=trace.data.at(s.id);int y=24+j*32;p.setPen(QColor("#b9c8d8"));p.drawText(QRect(6,y,left-12,30),Qt::AlignVCenter,QString::fromStdString(s.name));
  // Sample at pixel boundaries: bounded drawing work independent of event count.
  auto it=at(v,Time(start));std::string prev;int prevY=y+16;
- for(int x=left;x<w;++x){Time t=Time(start+span*(x-left)/(w-left));it=at(v,t);std::string val=it==v.begin()?"x":std::prev(it)->value;int yy=val=="1"?y+5:val=="0"?y+25:y+16;p.setPen(val=="x"||val=="z"||val=="X"||val=="Z"?QColor("#f0ad4e"):QColor("#5de0bd"));if(x>left){p.drawLine(x-1,prevY,x,prevY);if(val!=prev)p.drawLine(x,prevY,x,yy);}prev=val;prevY=yy;}
+ for(int x=left;x<w;++x){Time t=Time(start+span*(x-left)/(w-left));it=at(v,t);std::string val=it==v.begin()?"x":std::prev(it)->value;int yy=val=="1"?y+5:val=="0"?y+25:y+16;p.setPen(val=="x"||val=="z"||val=="X"||val=="Z"?QColor("#f0ad4e"):QColor("#5de0bd"));if(x>left){p.drawLine(x-1,prevY,x,prevY);if(val!=prev)p.drawLine(x,prevY,x,yy); auto before=at(v,Time(start+span*(x-left-1)/(w-left))); if(it-before>1){p.setPen(QColor("#f0ad4e"));p.drawLine(x,y+5,x,y+25);}}prev=val;prevY=yy;}
  p.setPen(QColor("#344255"));p.drawLine(0,y+31,w,y+31);
  }}
 };
