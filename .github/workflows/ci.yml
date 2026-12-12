@@ -1,0 +1,11 @@
+name: C++ CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cmake g++ qt6-base-dev
+      - run: cmake -S . -B build
+      - run: cmake --build build -j2
+      - run: ctest --test-dir build --output-on-failure
